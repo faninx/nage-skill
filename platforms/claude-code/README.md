@@ -15,7 +15,7 @@ cp ../nage-skill/mcp.json .mcp.json
 `mcp.json` 用 `${NAGE_MCP_URL}` 和 `${NAGE_MCP_TOKEN}` 两个变量，在启动 Claude Code 之前 export：
 
 ```bash
-export NAGE_MCP_URL=https://your-nage.example.com/api/mcp
+export NAGE_MCP_URL='https://nage.example.com/api/mcp'   # ← 替换成你的 Nage 实例地址
 export NAGE_MCP_TOKEN=nage_mcp_xxxxxxxx...
 ```
 

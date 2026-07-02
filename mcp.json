@@ -2,7 +2,7 @@
   "mcpServers": {
     "nage": {
       "type": "http",
-      "url": "${NAGE_MCP_URL:-https://your-nage.example.com/api/mcp}",
+      "url": "${NAGE_MCP_URL}",
       "headers": {
         "Authorization": "Bearer ${NAGE_MCP_TOKEN}"
       }

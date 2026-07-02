@@ -38,7 +38,7 @@ Cursor → Settings → MCP → Add new global MCP server：
 
 - Name: `nage`
 - Type: `http`
-- URL: `https://your-nage.example.com/api/mcp`（或 `${NAGE_MCP_URL}`，取决于 Cursor 版本）
+- URL: `https://nage.example.com/api/mcp`（替换成你的 Nage 实例地址；Cursor 新版也支持 `${NAGE_MCP_URL}`）
 - Headers: `Authorization: Bearer ${NAGE_MCP_TOKEN}`（推荐走环境变量，避免在 Cursor 配置里写死 token）
 
 > 环境变量在启动 Cursor 之前 export。详见根 README 的"配置项"段。

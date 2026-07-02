@@ -1,10 +1,10 @@
 ---
 name: nage
-description: 管理你的 Nage 自托管物品清单（位置/分类/标签/物品 CRUD）。配套 Nage v1.4.0+ MCP server，需要环境变量 NAGE_MCP_TOKEN。
+description: 管理你的 Nage 自托管物品清单（位置/分类/标签/物品 CRUD）。配套 Nage v1.4.0+ MCP server，需要环境变量 NAGE_MCP_TOKEN 和 NAGE_MCP_URL。
 metadata:
   openclaw:
     requires:
-      env: ["NAGE_MCP_TOKEN"]
+      env: ["NAGE_MCP_TOKEN", "NAGE_MCP_URL"]
 homepage: https://github.com/faninx/Nage
 ---
 
@@ -35,19 +35,17 @@ cp /tmp/nage-skill/platforms/openclaw/SKILL.md ~/.openclaw/workspace/skills/nage
 ### 2. 设环境变量
 
 ```bash
-export NAGE_MCP_URL=https://your-nage.example.com/api/mcp
+export NAGE_MCP_URL='https://nage.example.com/api/mcp'   # ← 替换成你的 Nage 实例地址
 export NAGE_MCP_TOKEN=nage_mcp_<43 字符 token>   # 在 Nage → MCP 令牌 生成
 ```
 
-- `NAGE_MCP_TOKEN` **必需** —— frontmatter 里 `requires.env` 会校验，没设这个变量 skill 不会被加载。
-- `NAGE_MCP_URL` 可选 —— 不设时下面命令用占位默认值，agent 连不上直到你设上。
+- `NAGE_MCP_URL` **必需** —— 你的 Nage 实例地址，结尾 `/api/mcp`。frontmatter 里 `requires.env` 会校验，没设这个变量 skill 不会被加载。
+- `NAGE_MCP_TOKEN` **必需** —— 同上，没设就拒绝加载 skill。
 
 ### 3. 注册 MCP server
 
 ```bash
-NAGE_MCP_URL="${NAGE_MCP_URL:-https://your-nage.example.com/api/mcp}" \
-NAGE_TOKEN="$NAGE_MCP_TOKEN" \
-openclaw mcp set nage "{\"url\":\"$NAGE_MCP_URL\",\"transport\":\"streamable-http\",\"headers\":{\"Authorization\":\"Bearer $NAGE_TOKEN\"}}"
+openclaw mcp set nage "{\"url\":\"$NAGE_MCP_URL\",\"transport\":\"streamable-http\",\"headers\":{\"Authorization\":\"Bearer $NAGE_MCP_TOKEN\"}}"
 ```
 
 > 选 `streamable-http` 是因为 Nage MCP server 走 streamable HTTP；`Authorization: Bearer` 是 Nage 双轨鉴权之一（另一种是 cookie，HTTP client 走 Bearer 更直接）。

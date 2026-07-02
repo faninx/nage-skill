@@ -16,7 +16,7 @@
      "mcpServers": {
        "nage": {
          "type": "http",
-         "url": "https://your-nage.example.com/api/mcp",
+         "url": "https://nage.example.com/api/mcp",   // ← 替换成你的 Nage 实例地址
          "headers": { "Authorization": "Bearer nage_mcp_<你的 token>" }
        }
      }
@@ -43,14 +43,12 @@ OpenClaw 的 skill 是单文件 + YAML frontmatter，MCP server 在 `~/.openclaw
 mkdir -p ~/.openclaw/workspace/skills/nage
 cp platforms/openclaw/SKILL.md ~/.openclaw/workspace/skills/nage/SKILL.md
 
-# 2. 设环境变量（frontmatter 的 requires.env 会校验 NAGE_MCP_TOKEN）
-export NAGE_MCP_URL=https://your-nage.example.com/api/mcp   # 可选
+# 2. 设环境变量（frontmatter 的 requires.env 会校验这两个变量，没设 skill 不会加载）
+export NAGE_MCP_URL='https://nage.example.com/api/mcp'   # ← 替换成你的 Nage 实例地址
 export NAGE_MCP_TOKEN=nage_mcp_<你的 token>
 
 # 3. 注册 MCP server
-NAGE_MCP_URL="${NAGE_MCP_URL:-https://your-nage.example.com/api/mcp}" \
-NAGE_TOKEN="$NAGE_MCP_TOKEN" \
-openclaw mcp set nage "{\"url\":\"$NAGE_MCP_URL\",\"transport\":\"streamable-http\",\"headers\":{\"Authorization\":\"Bearer $NAGE_TOKEN\"}}"
+openclaw mcp set nage "{\"url\":\"$NAGE_MCP_URL\",\"transport\":\"streamable-http\",\"headers\":{\"Authorization\":\"Bearer $NAGE_MCP_TOKEN\"}}"
 
 # 4. 验证
 openclaw mcp status nage
@@ -87,28 +85,28 @@ nage-skill/
 
 | 字段 | 环境变量 | 说明 |
 |---|---|---|
-| `url` | `NAGE_MCP_URL` | 你的 Nage 实例地址，结尾 `/api/mcp`（不设时用占位默认值） |
+| `url` | `NAGE_MCP_URL` | 你的 Nage 实例地址，结尾 `/api/mcp`（**必填**） |
 | `headers.Authorization` | `NAGE_MCP_TOKEN` | `nage_mcp_<43 字符 token>`（**必填**，在 Nage → MCP 令牌 页生成） |
 
 **3 种设置方式**（选一）：
 
 ```bash
-# 方式 A：临时 export（当前 shell 有效）
-export NAGE_MCP_URL=https://nage.example.com/api/mcp
+# 方式 A：临时 export（当前 shell 有效）—— NAGE_MCP_URL 替换成你的真实地址
+export NAGE_MCP_URL='https://nage.example.com/api/mcp'
 export NAGE_MCP_TOKEN=nage_mcp_xxxxxxxx...
 
-# 方式 B：写进 ~/.zshrc / ~/.bashrc（永久）
-echo 'export NAGE_MCP_URL=https://nage.example.com/api/mcp' >> ~/.zshrc
+# 方式 B：写进 ~/.zshrc / ~/.bashrc（永久）—— 记得把 nage.example.com 换成你的真实地址
+echo "export NAGE_MCP_URL='https://nage.example.com/api/mcp'" >> ~/.zshrc
 echo 'export NAGE_MCP_TOKEN=nage_mcp_xxxxxxxx...' >> ~/.zshrc
 
 # 方式 C：用 direnv（项目级，进了项目目录自动加载）
 cp .env.example .env
-# 编辑 .env 填值
+# 编辑 .env 填值（.env.example 里 NAGE_MCP_URL 留空，等你填）
 # 配合 direnv 自动加载
 ```
 
 变量未设置时：
-- `NAGE_MCP_URL` 未设 → 用占位默认值，**agent 连不上**直到你设上
+- `NAGE_MCP_URL` 未设 → Claude Code 解析 config 时找不到变量，**直接报错**（不会用任何占位 URL）
 - `NAGE_MCP_TOKEN` 未设 → Claude Code 解析 config 失败，直接报错
 
 **Nage 端**：`.env` 里的 `PUBLIC_URL` 必须正确配，否则反代后的 Origin 校验会拒绝请求。

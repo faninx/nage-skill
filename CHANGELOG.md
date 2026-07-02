@@ -15,6 +15,11 @@
 
 - 重命名 `skill.md` → `SKILL.md`（统一文件命名风格），同步更新 README / CLAUDE / cursor / claude-code 里的所有引用
 - **`mcp.json` 改用环境变量**：`url` 读 `${NAGE_MCP_URL:-default}`，`Authorization` 读 `${NAGE_MCP_TOKEN}`，避免 token 写死在配置里。同步新增 `.env.example` 列出变量，更新 README / claude-code / cursor 文档说明用法
+- **`NAGE_MCP_URL` 改必填**：去掉所有 `${NAGE_MCP_URL:-https://.../api/mcp}` 占位 fallback（占位域名 `your-nage.example.com` 是 RFC 2606 保留域，永远不可达，留着只会在用户不设环境变量时让 agent 报「连不上」而不是「配置缺失」）。改动波及：
+  - `mcp.json` —— 改成 `${NAGE_MCP_URL}`（不带 `:-`），未设变量时 Claude Code 解析 config 失败直接报错
+  - `.env.example` —— `NAGE_MCP_URL` 留空 + 加「必填」注释
+  - `platforms/openclaw/SKILL.md` —— frontmatter `requires.env` 加 `NAGE_MCP_URL`，`openclaw mcp set` 命令去掉 shell 变量 fallback
+  - `README.md` / `platforms/claude-code/README.md` / `platforms/cursor/rule.md` —— 所有文档示例里 URL 占位值从 `your-nage.example.com` 改成 `nage.example.com` + 加「← 替换成你的 Nage 实例地址」提示
 
 ### Notes
 
