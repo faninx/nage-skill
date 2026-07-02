@@ -25,14 +25,14 @@ Claude Code 1.0+ 支持 Skills 目录布局：
 
 ```bash
 mkdir -p ~/.claude/skills/nage
-cp ../nage-skill/skill.md ~/.claude/skills/nage/SKILL.md
+cp ../nage-skill/SKILL.md ~/.claude/skills/nage/SKILL.md
 ```
 
 或者项目级：
 
 ```bash
 mkdir -p .claude/skills/nage
-cp ../nage-skill/skill.md .claude/skills/nage/SKILL.md
+cp ../nage-skill/SKILL.md .claude/skills/nage/SKILL.md
 ```
 
 ## 3. 测试

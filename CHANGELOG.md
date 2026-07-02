@@ -3,7 +3,17 @@
 所有对本 skill 仓库有显著影响的变更都记录在此。
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
-本项目版本号与 [Nage 主项目](https://github.com/faninx/Nage) 同步配套。
+本项目从 **v0.1** 起采用独立版本号（不再跟 [Nage 主项目](https://github.com/faninx/Nage) 同步）。
+
+## [Unreleased]
+
+### Changed
+
+- 重命名 `skill.md` → `SKILL.md`（统一文件命名风格），同步更新 README / CLAUDE / cursor / claude-code 里的所有引用
+
+### Notes
+
+- 版本策略调整：skill 改为独立版本号。首个独立版本号定为 **0.1**（待完善后再正式发布）
 
 ## [1.4.0] - 2026-07-02
 
@@ -12,7 +22,7 @@
 ### 新增
 
 - `README.md` — 项目入口（30 秒接入 / 文件结构 / 平台支持）
-- `skill.md` — 核心 system prompt（硬规则 8 条 + 4 个工作流 + 错误码速查）
+- `SKILL.md` — 核心 system prompt（硬规则 8 条 + 4 个工作流 + 错误码速查）
 - `mcp.json` — 标准 MCP server 配置
 - `CLAUDE.md` — 给未来 Claude 会话读的项目背景
 - `LICENSE` — GPL v3（与 Nage 主项目一致）
@@ -34,4 +44,4 @@
 
 Nage 主项目升级到 v1.4.0 后，本仓库不用动——`mcp.json` 指向新 Nage 实例即可。
 
-如果 Nage 工具签名有变化，agent 通过 `tools/list` 自动看到；但 `skill.md` 里的工作流和硬规则可能需要更新（视具体改动而定）。
+如果 Nage 工具签名有变化，agent 通过 `tools/list` 自动看到；但 `SKILL.md` 里的工作流和硬规则可能需要更新（视具体改动而定）。

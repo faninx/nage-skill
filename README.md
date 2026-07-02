@@ -28,11 +28,11 @@
 
    | 平台 | 装法 |
    |---|---|
-   | Claude Code | 复制 `skill.md` 内容到 `.claude/skills/nage/SKILL.md` |
-   | Cursor | Cursor → Settings → Rules → Add new rule → 粘贴 `skill.md` |
+   | Claude Code | 复制 `SKILL.md` 内容到 `.claude/skills/nage/SKILL.md` |
+   | Cursor | Cursor → Settings → Rules → Add new rule → 粘贴 `SKILL.md` |
    | OpenClaw | 复制 `platforms/openclaw/skill.yaml` 到 OpenClaw 的 skills 目录 |
    | HermesAgent | 复制 `platforms/hermes-agent/skill.toml` 到 Hermes 的 skills 目录 |
-   | 其他 MCP 客户端 | 只需要 `mcp.json` + `skill.md`（prompt 注入） |
+   | 其他 MCP 客户端 | 只需要 `mcp.json` + `SKILL.md`（prompt 注入） |
 
 4. **测试**：跟 agent 说 `"列出我的 Nage 空间"`，应该看到你的空间列表。
 
@@ -41,7 +41,7 @@
 ```
 nage-skill/
 ├── README.md              ← 你正在读
-├── skill.md               ← 核心：system prompt / agent 行为
+├── SKILL.md               ← 核心：system prompt / agent 行为
 ├── mcp.json              ← 标准 MCP server 配置
 ├── CLAUDE.md             ← 未来 Claude 会话读这个了解项目背景
 ├── CHANGELOG.md
@@ -92,7 +92,7 @@ agent 遇到 -32001 提示用户确认 spaceId；遇到 -32002 提示用户换 e
 
 完整参数表见 [Nage 文档 `docs/mcp-integration.md`](https://github.com/faninx/Nage/blob/master/docs/mcp-integration.md)（本 skill 不重复，避免漂移）。
 
-## 📝 写 agent system prompt 用的核心规则（节选自 `skill.md`）
+## 📝 写 agent system prompt 用的核心规则（节选自 `SKILL.md`）
 
 ```text
 1. 先 list_spaces 拿 spaceId（其他工具都依赖它）
@@ -103,14 +103,14 @@ agent 遇到 -32001 提示用户确认 spaceId；遇到 -32002 提示用户换 e
 6. 图片 URL 也需 auth（fetch 时带 Bearer 或 cookie）
 ```
 
-完整版见 `skill.md`。
+完整版见 `SKILL.md`。
 
 ## 🤝 与 Nage 同步
 
 - Nage 主项目：[faninx/Nage](https://github.com/faninx/Nage)
 - 工具定义在 Nage 仓库的 `src/lib/mcp/tools/*` 单一来源
 - 当 Nage 加/改/删工具时，**本 skill 不需要改**（agent 通过 MCP `tools/list` 自动看到最新工具）
-- **需要改 skill.md 的情况**：行为规则变化、错误处理改进、新的工作流
+- **需要改 SKILL.md 的情况**：行为规则变化、错误处理改进、新的工作流
 
 ## 🛠️ 开发
 

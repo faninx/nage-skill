@@ -21,7 +21,7 @@ alwaysApply: true
 
 ## 典型工作流
 
-见 [skill.md](../../skill.md) 的"典型工作流"段。
+见 [SKILL.md](../../SKILL.md) 的"典型工作流"段。
 
 ## 错误码
 

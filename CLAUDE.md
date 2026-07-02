@@ -17,7 +17,7 @@
 ```
 nage-skill/
 ├── README.md              # 入口（安装 / 接入 / 平台支持）
-├── skill.md               # 核心：system prompt
+├── SKILL.md               # 核心：system prompt
 ├── mcp.json              # 标准 MCP server 配置
 ├── CLAUDE.md             # 本文件
 ├── CHANGELOG.md
@@ -37,8 +37,8 @@ nage-skill/
 
 | 场景 | 改哪里 |
 |---|---|
-| 行为规则变化（新的硬规则） | `skill.md` |
-| 错误处理改进 | `skill.md` 错误码速查段 |
+| 行为规则变化（新的硬规则） | `SKILL.md` |
+| 错误处理改进 | `SKILL.md` 错误码速查段 |
 | 新的工作流例子 | `examples/*.md` |
 | 平台适配 | `platforms/<name>/` |
 | 文档入口变化 | `README.md` |
@@ -49,8 +49,8 @@ nage-skill/
 |---|---|
 | 加/改/删 MCP 工具 | 不动（agent 通过 `tools/list` 自动看到） |
 | 工具签名 / 参数变化 | 不动 |
-| 新增 scope / 资源 / prompt 类型 | 检查 `skill.md` 硬规则段是否要更新 |
-| 新增 Nage 主版本 | 更新 README 配套版本号；可能需要更新 `skill.md` 工作流 |
+| 新增 scope / 资源 / prompt 类型 | 检查 `SKILL.md` 硬规则段是否要更新 |
+| 新增 Nage 主版本 | 更新 README 配套版本号；可能需要更新 `SKILL.md` 工作流 |
 
 ## 重要约定
 
