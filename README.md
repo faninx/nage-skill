@@ -31,7 +31,7 @@
    | Claude Code | 复制 `SKILL.md` 内容到 `.claude/skills/nage/SKILL.md` |
    | Cursor | Cursor → Settings → Rules → Add new rule → 粘贴 `SKILL.md` |
    | OpenClaw | 见下方 [OpenClaw 详细步骤](#openclaw-详细步骤) |
-   | HermesAgent | 复制 `platforms/hermes-agent/SKILL.md` 到 Hermes 的 skills 目录 |
+   | HermesAgent | 见下方 [HermesAgent 详细步骤](#hermesagent-详细步骤) |
    | 其他 MCP 客户端 | 只需要 `mcp.json` + `SKILL.md`（prompt 注入） |
 
 #### OpenClaw 详细步骤
@@ -56,6 +56,43 @@ openclaw mcp status nage
 
 完整说明（含 `streamable-http` / Bearer 选型理由）见 [platforms/openclaw/SKILL.md](./platforms/openclaw/SKILL.md) 顶部「📦 在 OpenClaw 上安装」。
 
+#### HermesAgent 详细步骤
+
+HermesAgent 的 skill 也是单文件 + YAML frontmatter（比 OpenClaw 多一个必填 `version` 字段）。MCP server 配置在 `~/.hermes/config.yaml` 的 `mcp_servers` 块（**不在 skill 内**）：
+
+```bash
+# 1. 装 skill（按 category 分目录）
+mkdir -p ~/.hermes/skills/inventory/nage
+cp platforms/hermes-agent/SKILL.md ~/.hermes/skills/inventory/nage/SKILL.md
+
+# 2. 设环境变量（持久化到 ~/.hermes/.env，不用每次 export）
+echo "NAGE_MCP_URL='https://nage.example.com/api/mcp'" >> ~/.hermes/.env   # ← 替换成你的 Nage 实例地址
+echo 'NAGE_MCP_TOKEN=nage_mcp_<你的 token>' >> ~/.hermes/.env
+
+# 3. 把 mcp_servers.nage 块合并进 ~/.hermes/config.yaml（最外层）
+#    如果你已有 mcp_servers 块，把 nage: 那一段合并进去；没有就整段贴：
+```
+
+```yaml
+mcp_servers:
+  nage:
+    url: "${NAGE_MCP_URL}"
+    headers:
+      Authorization: "Bearer ${NAGE_MCP_TOKEN}"
+```
+
+```bash
+# 4. 验证（新开 terminal）
+hermes chat
+# 问: Tell me which MCP-backed tools are available right now.
+```
+
+> HermesAgent 的 frontmatter **没有 `requires.env` 强制机制**（不像 OpenClaw），所以 `NAGE_MCP_URL` / `NAGE_MCP_TOKEN` 没设时 skill 仍会加载，agent 调 MCP 时连接失败才报缺失。**自己保证 `.env` 里有**。
+> 
+> `${VAR}` 在 HermesAgent 的 `url` / `headers` 中是**连接时**解析（不是启动时），所以改 `.env` 后 `/reload-mcp` 即可生效。
+
+完整说明见 [platforms/hermes-agent/SKILL.md](./platforms/hermes-agent/SKILL.md) 顶部「📦 在 HermesAgent 上安装」。
+
 4. **测试**：跟 agent 说 `"列出我的 Nage 空间"`，应该看到你的空间列表。
 
 ## 📦 文件结构
@@ -72,7 +109,7 @@ nage-skill/
 │   ├── claude-code/      ← Claude Code 集成（.mcp.json + SKILL.md）
 │   ├── cursor/           ← Cursor 集成（rule 格式）
 │   ├── openclaw/         ← OpenClaw 集成（带 frontmatter 的 SKILL.md）
-│   └── hermes-agent/     ← HermesAgent 集成（待补具体格式）
+│   └── hermes-agent/     ← HermesAgent 集成（带 frontmatter 的 SKILL.md）
 └── examples/
     ├── audit-expiring.md  ← 演示：保质期审计
     ├── add-item.md        ← 演示：加物品

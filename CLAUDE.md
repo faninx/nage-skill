@@ -26,7 +26,7 @@ nage-skill/
 │   ├── claude-code/      # Claude Code 集成
 │   ├── cursor/           # Cursor 集成
 │   ├── openclaw/         # OpenClaw 集成（带 frontmatter 的 SKILL.md）
-│   └── hermes-agent/     # HermesAgent 集成（占位）
+│   └── hermes-agent/     # HermesAgent 集成（带 frontmatter 的 SKILL.md）
 └── examples/
     ├── audit-expiring.md  # 保质期审计工作流
     ├── add-item.md        # 加物品工作流
@@ -62,10 +62,9 @@ nage-skill/
 
 ## 已知坑
 
-- **HermesAgent 的 skill 格式未确认**：`platforms/hermes-agent/SKILL.md` 当前是占位文件，等用户提供官方 example 才能补全
 - **skill 版本号**当前跟 Nage 同步，但应该独立（待办：版本策略）
 - **CI 未配**：还没有 GitHub Actions（待办：跑 E2E + 自动 build skill 产物）
-- **OpenClaw / Claude Code / Cursor 三个平台的 SKILL.md body 内容高度重复**（platforms/openclaw/SKILL.md = 根 SKILL.md body + OpenClaw 安装说明），改根 SKILL.md 时需要手动同步 platforms/openclaw/SKILL.md；未来要么做 build script 自动生成，要么接受漂移
+- **`platforms/openclaw/SKILL.md` 和 `platforms/hermes-agent/SKILL.md` 的 body 内容高度重复**（两个文件 ≈ 根 SKILL.md body + 各自平台安装说明），改根 SKILL.md 时需要手动同步这两个文件；未来要么做 build script 自动生成，要么接受漂移
 
 ## 当前 Nage 上下文快照（v1.4.0）
 

@@ -10,6 +10,7 @@
 ### Added
 
 - **OpenClaw skill 适配补全**：`platforms/openclaw/SKILL.md` 从占位文件升级为正式版（带 YAML frontmatter + OpenClaw 专属安装说明）。frontmatter 用 `metadata.openclaw.requires.env` 强制 `NAGE_MCP_TOKEN`，未设时 OpenClaw 拒绝加载 skill。`README.md` 新增「OpenClaw 详细步骤」子节（`mkdir` + `cp` + `openclaw mcp set` + `mcp status` 验证）。
+- **HermesAgent skill 适配补全**：`platforms/hermes-agent/SKILL.md` 从占位文件升级为正式版（带 YAML frontmatter + HermesAgent 专属安装说明）。frontmatter 必填字段 `name` / `description` / `version`，用 `metadata.hermes.category = inventory` + `tags` 做分类。MCP server 配在 `~/.hermes/config.yaml` 的 `mcp_servers.nage` 块（不在 skill 内），token 通过 `~/.hermes/.env` 持久化后用 `${VAR}` 引用。`README.md` 新增「HermesAgent 详细步骤」子节。
 
 ### Changed
 
