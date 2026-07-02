@@ -1,0 +1,37 @@
+# 更新日志
+
+所有对本 skill 仓库有显著影响的变更都记录在此。
+
+格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
+本项目版本号与 [Nage 主项目](https://github.com/faninx/Nage) 同步配套。
+
+## [1.4.0] - 2026-07-02
+
+初次发布。配套 Nage v1.4.0（MCP Server 全套 18 工具 + 安全加固）。
+
+### 新增
+
+- `README.md` — 项目入口（30 秒接入 / 文件结构 / 平台支持）
+- `skill.md` — 核心 system prompt（硬规则 8 条 + 4 个工作流 + 错误码速查）
+- `mcp.json` — 标准 MCP server 配置
+- `CLAUDE.md` — 给未来 Claude 会话读的项目背景
+- `LICENSE` — GPL v3（与 Nage 主项目一致）
+- `platforms/claude-code/README.md` — Claude Code 集成步骤
+- `platforms/cursor/rule.md` — Cursor Rule 格式（frontmatter + 内容）
+- `platforms/openclaw/SKILL.md` — **占位**（待用户补 OpenClaw skill 格式）
+- `platforms/hermes-agent/SKILL.md` — **占位**（待用户补 HermesAgent skill 格式）
+- `examples/audit-expiring.md` — 保质期审计工作流
+- `examples/add-item.md` — 加物品工作流
+- `examples/batch-update.md` — 批量更新（含 60 req/min 限速应对）
+
+### 已知限制
+
+- OpenClaw / HermesAgent 的具体 skill 文件格式未确认，对应目录是占位
+- skill 没有独立版本号（暂时跟 Nage 同步）
+- CI 未配（没有 GitHub Actions 跑 E2E）
+
+### 升级指引
+
+Nage 主项目升级到 v1.4.0 后，本仓库不用动——`mcp.json` 指向新 Nage 实例即可。
+
+如果 Nage 工具签名有变化，agent 通过 `tools/list` 自动看到；但 `skill.md` 里的工作流和硬规则可能需要更新（视具体改动而定）。

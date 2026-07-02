@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "nage": {
+      "type": "http",
+      "url": "https://your-nage.example.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer nage_mcp_REPLACE_WITH_YOUR_TOKEN"
+      }
+    }
+  }
+}
