@@ -59,14 +59,35 @@ nage-skill/
 
 ## 🔧 配置项
 
-`mcp.json` 必填字段：
+`mcp.json` 用 `${VAR}` 占位，环境变量在启动 agent 之前设置：
 
-| 字段 | 说明 |
-|---|---|
-| `url` | 你的 Nage 实例地址，结尾 `/api/mcp` |
-| `headers.Authorization` | `Bearer nage_mcp_<43 字符 token>`（在 Nage → MCP 令牌 页生成） |
+| 字段 | 环境变量 | 说明 |
+|---|---|---|
+| `url` | `NAGE_MCP_URL` | 你的 Nage 实例地址，结尾 `/api/mcp`（不设时用占位默认值） |
+| `headers.Authorization` | `NAGE_MCP_TOKEN` | `nage_mcp_<43 字符 token>`（**必填**，在 Nage → MCP 令牌 页生成） |
 
-`PUBLIC_URL`（在 Nage `.env` 里）必须正确配，否则反代后的 Origin 校验会拒绝请求。
+**3 种设置方式**（选一）：
+
+```bash
+# 方式 A：临时 export（当前 shell 有效）
+export NAGE_MCP_URL=https://nage.example.com/api/mcp
+export NAGE_MCP_TOKEN=nage_mcp_xxxxxxxx...
+
+# 方式 B：写进 ~/.zshrc / ~/.bashrc（永久）
+echo 'export NAGE_MCP_URL=https://nage.example.com/api/mcp' >> ~/.zshrc
+echo 'export NAGE_MCP_TOKEN=nage_mcp_xxxxxxxx...' >> ~/.zshrc
+
+# 方式 C：用 direnv（项目级，进了项目目录自动加载）
+cp .env.example .env
+# 编辑 .env 填值
+# 配合 direnv 自动加载
+```
+
+变量未设置时：
+- `NAGE_MCP_URL` 未设 → 用占位默认值，**agent 连不上**直到你设上
+- `NAGE_MCP_TOKEN` 未设 → Claude Code 解析 config 失败，直接报错
+
+**Nage 端**：`.env` 里的 `PUBLIC_URL` 必须正确配，否则反代后的 Origin 校验会拒绝请求。
 
 ## 🔐 鉴权与作用域
 

@@ -2,22 +2,26 @@
 
 ## 1. 配 MCP server（项目根目录）
 
+直接复制仓库里的 `mcp.json`（已用 `${VAR}` 形式，token 走环境变量）：
+
 ```bash
-# 在你的项目根目录
-cat > .mcp.json <<EOF
-{
-  "mcpServers": {
-    "nage": {
-      "type": "http",
-      "url": "https://your-nage.example.com/api/mcp",
-      "headers": { "Authorization": "Bearer nage_mcp_<your-token>" }
-    }
-  }
-}
-EOF
+cp ../nage-skill/mcp.json .mcp.json
 ```
 
-> 验证：`claude mcp list` 应该看到 `nage: https://your-nage.example.com/api/mcp - ✓ Connected`
+> 也可以手写一个，但建议用仓库里的版本，配置格式统一。
+
+## 1.5. 设置环境变量
+
+`mcp.json` 用 `${NAGE_MCP_URL}` 和 `${NAGE_MCP_TOKEN}` 两个变量，在启动 Claude Code 之前 export：
+
+```bash
+export NAGE_MCP_URL=https://your-nage.example.com/api/mcp
+export NAGE_MCP_TOKEN=nage_mcp_xxxxxxxx...
+```
+
+或者用 `.env` + direnv 方案（见根 README）。
+
+> 验证：`claude mcp list` 应该看到 `nage: ${NAGE_MCP_URL} - ✓ Connected`
 
 ## 2. 装 skill（可选但强烈推荐）
 

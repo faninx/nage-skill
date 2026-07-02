@@ -10,6 +10,7 @@
 ### Changed
 
 - 重命名 `skill.md` → `SKILL.md`（统一文件命名风格），同步更新 README / CLAUDE / cursor / claude-code 里的所有引用
+- **`mcp.json` 改用环境变量**：`url` 读 `${NAGE_MCP_URL:-default}`，`Authorization` 读 `${NAGE_MCP_TOKEN}`，避免 token 写死在配置里。同步新增 `.env.example` 列出变量，更新 README / claude-code / cursor 文档说明用法
 
 ### Notes
 
