@@ -30,9 +30,33 @@
    |---|---|
    | Claude Code | 复制 `SKILL.md` 内容到 `.claude/skills/nage/SKILL.md` |
    | Cursor | Cursor → Settings → Rules → Add new rule → 粘贴 `SKILL.md` |
-   | OpenClaw | 复制 `platforms/openclaw/skill.yaml` 到 OpenClaw 的 skills 目录 |
-   | HermesAgent | 复制 `platforms/hermes-agent/skill.toml` 到 Hermes 的 skills 目录 |
+   | OpenClaw | 见下方 [OpenClaw 详细步骤](#openclaw-详细步骤) |
+   | HermesAgent | 复制 `platforms/hermes-agent/SKILL.md` 到 Hermes 的 skills 目录 |
    | 其他 MCP 客户端 | 只需要 `mcp.json` + `SKILL.md`（prompt 注入） |
+
+#### OpenClaw 详细步骤
+
+OpenClaw 的 skill 是单文件 + YAML frontmatter，MCP server 在 `~/.openclaw/openclaw.json` 里另外声明（**不在 skill 内**）：
+
+```bash
+# 1. 装 skill
+mkdir -p ~/.openclaw/workspace/skills/nage
+cp platforms/openclaw/SKILL.md ~/.openclaw/workspace/skills/nage/SKILL.md
+
+# 2. 设环境变量（frontmatter 的 requires.env 会校验 NAGE_MCP_TOKEN）
+export NAGE_MCP_URL=https://your-nage.example.com/api/mcp   # 可选
+export NAGE_MCP_TOKEN=nage_mcp_<你的 token>
+
+# 3. 注册 MCP server
+NAGE_MCP_URL="${NAGE_MCP_URL:-https://your-nage.example.com/api/mcp}" \
+NAGE_TOKEN="$NAGE_MCP_TOKEN" \
+openclaw mcp set nage "{\"url\":\"$NAGE_MCP_URL\",\"transport\":\"streamable-http\",\"headers\":{\"Authorization\":\"Bearer $NAGE_TOKEN\"}}"
+
+# 4. 验证
+openclaw mcp status nage
+```
+
+完整说明（含 `streamable-http` / Bearer 选型理由）见 [platforms/openclaw/SKILL.md](./platforms/openclaw/SKILL.md) 顶部「📦 在 OpenClaw 上安装」。
 
 4. **测试**：跟 agent 说 `"列出我的 Nage 空间"`，应该看到你的空间列表。
 
@@ -49,7 +73,7 @@ nage-skill/
 ├── platforms/
 │   ├── claude-code/      ← Claude Code 集成（.mcp.json + SKILL.md）
 │   ├── cursor/           ← Cursor 集成（rule 格式）
-│   ├── openclaw/         ← OpenClaw 集成（待补具体格式）
+│   ├── openclaw/         ← OpenClaw 集成（带 frontmatter 的 SKILL.md）
 │   └── hermes-agent/     ← HermesAgent 集成（待补具体格式）
 └── examples/
     ├── audit-expiring.md  ← 演示：保质期审计

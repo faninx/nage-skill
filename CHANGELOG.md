@@ -7,6 +7,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- **OpenClaw skill 适配补全**：`platforms/openclaw/SKILL.md` 从占位文件升级为正式版（带 YAML frontmatter + OpenClaw 专属安装说明）。frontmatter 用 `metadata.openclaw.requires.env` 强制 `NAGE_MCP_TOKEN`，未设时 OpenClaw 拒绝加载 skill。`README.md` 新增「OpenClaw 详细步骤」子节（`mkdir` + `cp` + `openclaw mcp set` + `mcp status` 验证）。
+
 ### Changed
 
 - 重命名 `skill.md` → `SKILL.md`（统一文件命名风格），同步更新 README / CLAUDE / cursor / claude-code 里的所有引用
